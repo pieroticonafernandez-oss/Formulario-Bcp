@@ -1,0 +1,383 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de votaciones Lima</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#203044}
+header{background:linear-gradient(120deg,#06386d,#0874c9);color:white;padding:28px 18px}
+.container{max-width:950px;margin:auto}
+main{padding:22px 15px}
+h1{margin:0 0 8px}
+h2{color:#073763;margin-top:0}
+.card{background:white;border:1px solid #d9e3ef;border-radius:13px;padding:22px;margin-bottom:18px;box-shadow:0 4px 15px #15385a0a}
+.notice{background:#eef5fc;border:1px solid #cbdced;padding:13px;border-radius:9px;margin-bottom:18px;font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{min-width:0;margin-bottom:15px}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
+input[type="text"],input[type="email"],input[type="password"],select,textarea{display:block;width:100%;padding:13px;border:1px solid #b9c8d8;border-radius:8px;background:white;color:#172536;font:16px Arial,sans-serif;outline:none;pointer-events:auto;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+input:focus,select:focus,textarea:focus{border-color:#0874c9;box-shadow:0 0 0 3px #0874c922}
+textarea{resize:vertical;min-height:90px}
+button{border:0;border-radius:8px;padding:13px 19px;background:#0756a5;color:white;font-size:15px;font-weight:bold;cursor:pointer;touch-action:manipulation}
+button:hover{background:#064783}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.scale label{margin:0;text-align:center}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:block;padding:10px 0;border:1px solid #c6d3e0;border-radius:7px;cursor:pointer}
+.scale input:checked+span{background:#0756a5;color:white;border-color:#0756a5}
+.hint{font-size:12px;color:#68798b;margin-top:7px}
+.profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.profile{border:1px solid #d9e3ef;border-radius:9px;padding:12px;background:#fbfdff}
+.stars{color:#e6a000;margin:6px 0}
+.success{display:none;background:#e9f8ef;color:#176534;padding:13px;border-radius:8px;margin-top:15px}
+.admin-login{display:flex;gap:10px;max-width:420px}
+.admin-panel{display:none;margin-top:20px;border-top:1px solid #d9e3ef;padding-top:15px}
+.table-wrap{overflow-x:auto;margin-top:15px}
+table{width:100%;min-width:750px;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #d9e3ef;padding:10px;text-align:left}
+th{background:#eef5fc;color:#073763}
+footer{text-align:center;color:#718096;font-size:12px;padding:20px}
+@media(max-width:650px){
+.grid,.profiles{grid-template-columns:1fr}
+.card{padding:17px}
+.admin-login{flex-direction:column}
+.scale{gap:3px}
+.scale span{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<h1>Registro de votaciones Lima</h1>
+<p>Formulario de evaluación</p>
+</div>
+</header>
+
+
+
+
+<section class="card">
+<h2>Registro del participante</h2>
+
+<form id="voteForm" autocomplete="on">
+<div class="grid">
+<div class="field">
+<label for="nombre">Nombre completo</label>
+<input id="nombre" name="nombre" type="text" placeholder="Escribe tu nombre completo" required>
+</div>
+
+<div class="field">
+<label for="correo">Correo electrónico</label>
+<input id="correo" name="correo" type="email" placeholder="ejemplo@gmail.com" required>
+</div>
+
+<div class="field">
+<label for="distrito">Distrito</label>
+<select id="distrito" name="distrito" required>
+<option value="">Selecciona tu distrito</option>
+<option>Puente Piedra</option>
+<option>Los Olivos</option>
+<option>San Isidro</option>
+<option>San Borja</option>
+<option>Santiago de Surco</option>
+<option>San Miguel</option>
+<option>San Isidro</option>
+<option>Miraflores</option>
+<option>Jesús María</option>
+<option>Lima Cercado</option>
+<option>La Molina</option>
+<option>Magdalena del Mar</option>
+<option>Pueblo Libre</option>
+<option>San Martín de Porres</option>
+<option>Comas</option>
+<option>Independencia</option>
+<option>Chorrillos</option>
+<option>Ate</option>
+<option>Callao</option>
+</select>
+</div>
+
+<div class="field">
+<label for="ingeniero">Persona a evaluar</label>
+<select id="ingeniero" name="ingeniero" required>
+<option value="">Primero selecciona tu distrito</option>
+</select>
+</div>
+</div>
+
+<div id="profiles" class="profiles"></div>
+
+<fieldset style="border:0;padding:0;margin-top:22px">
+<legend>¿Cómo calificarías la experiencia general de seguridad? (1 al 10)</legend>
+<div class="scale" id="experienceScale"></div>
+<div class="hint">1 = Muy mala · 5 = Aceptable · 10 = Excelente</div>
+</fieldset>
+
+<fieldset style="border:0;padding:0;margin-top:20px">
+<legend>Califica a la persona seleccionada (1 al 10)</legend>
+<div class="scale" id="personScale"></div>
+<div class="hint">1 = Muy mala · 5 = Aceptable · 10 = Excelente</div>
+</fieldset>
+
+<div class="field" style="margin-top:20px">
+<label for="comentario">Motivo o comentario (opcional)</label>
+<textarea id="comentario" name="comentario" placeholder="Escribe aquí tu comentario..."></textarea>
+</div>
+
+<div style="margin:15px 0">
+<label style="font-weight:normal">
+<input type="checkbox" id="consentimiento" required style="display:inline-block;width:auto">
+Confirmo que esta evaluación es voluntaria.
+</label>
+</div>
+
+<button type="submit">Enviar evaluación</button>
+<div class="success" id="success">Evaluación guardada correctamente en este navegador.</div>
+</form>
+</section>
+
+<section class="card">
+<h2>Panel de administrador</h2>
+<div class="admin-login">
+<input type="password" id="adminKey" placeholder="Ingresar clave" autocomplete="off">
+<button type="button" id="loginButton">Ingresar</button>
+</div>
+<div id="adminMessage" class="hint"></div>
+
+<div id="adminPanel" class="admin-panel">
+<h3>Registros guardados en este dispositivo</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Fecha</th><th>Nombre</th><th>Correo</th><th>Distrito</th><th>Persona</th><th>Experiencia</th><th>Calificación</th><th>Comentario</th>
+</tr>
+</thead>
+<tbody id="records"></tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+
+<footer>Registro de evaluación independiente.</footer>
+
+<script>
+const staff = {
+"Puente Piedra":[
+["Ing. Luis Mendoza","Ciberseguridad",4.8,29],
+["Ing. Carla Torres","Analista de Seguridad",4.4,18],
+["Ing. Marco Díaz","Ciberseguridad",4.1,34]
+],
+"Los Olivos":[
+["Ing. Javier Flores","Analista de Seguridad",3.9,12],
+["Ing. Lucía Ramos","Ciberseguridad",4.6,25],
+["Ing. Renato Vega","Analista de Seguridad",3.7,16]
+],
+"San Isidro":[
+["Ing. Alonso Castro","Ciberseguridad",4.3,21],
+["Ing. Valeria León","Analista de Seguridad",4.5,19],
+["Ing. Bruno Paredes","Ciberseguridad",4.2,27]
+],
+"San Borja":[
+["Ing. Martín Silva","Analista de Seguridad",4.6,22],
+["Ing. Camila Ruiz","Ciberseguridad",4.1,17],
+["Ing. Óscar Núñez","Analista de Seguridad",4.7,31]
+],
+"Santiago de Surco":[
+["Ing. Daniel Herrera","Ciberseguridad",4.5,24],
+["Ing. Paula Medina","Analista de Seguridad",4.2,15],
+["Ing. Sergio Cabrera","Ciberseguridad",4.8,33]
+],
+"San Miguel":[
+["Ing. Mateo Vargas","Analista de Seguridad",4.3,20],
+["Ing. Elena Chávez","Ciberseguridad",4.6,28],
+["Ing. Pablo Reyes","Analista de Seguridad",4.1,14]
+],
+"Miraflores":[
+["Ing. Piero Ticona","Analista de Seguridad",4.8,29],
+["Ing. Diego Salazar","Ciberseguridad",4.4,18],
+["Ing. Andrea Rojas","Analista de Seguridad",4.1,34]
+],
+"Jesús María":[
+["Ing. Nicolás Ortiz","Ciberseguridad",4.4,19],
+["Ing. Gabriela Soto","Analista de Seguridad",4.7,26],
+["Ing. Iván Campos","Ciberseguridad",4.2,16]
+],
+"Lima Cercado":[
+["Ing. Sebastián Ríos","Analista de Seguridad",4.5,23],
+["Ing. Diana Ponce","Ciberseguridad",4.3,18],
+["Ing. Raúl Molina","Analista de Seguridad",4.6,30]
+],
+"La Molina":[
+["Ing. Fernando Gil","Ciberseguridad",4.7,25],
+["Ing. Mariana Cruz","Analista de Seguridad",4.2,17],
+["Ing. César León","Ciberseguridad",4.5,29]
+],
+"Magdalena del Mar":[
+["Ing. Ricardo Peña","Analista de Seguridad",4.3,20],
+["Ing. Mónica Vidal","Ciberseguridad",4.6,27],
+["Ing. Hugo Acosta","Analista de Seguridad",4.1,15]
+],
+"Pueblo Libre":[
+["Ing. Emilio Navarro","Ciberseguridad",4.5,22],
+["Ing. Teresa Flores","Analista de Seguridad",4.2,18],
+["Ing. Adrián Soto","Ciberseguridad",4.7,31]
+],
+"San Martín de Porres":[
+["Ing. Joaquín Ramos","Analista de Seguridad",4.4,21],
+["Ing. Rosa Méndez","Ciberseguridad",4.6,26],
+["Ing. Felipe Torres","Analista de Seguridad",4.1,16]
+],
+"Comas":[
+["Ing. Gabriel Luna","Ciberseguridad",4.7,28],
+["Ing. Patricia Díaz","Analista de Seguridad",4.3,19],
+["Ing. Esteban Ruiz","Ciberseguridad",4.5,24]
+],
+"Independencia":[
+["Ing. Tomás Herrera","Analista de Seguridad",4.2,17],
+["Ing. Natalia Vega","Ciberseguridad",4.6,25],
+["Ing. Andrés Paredes","Analista de Seguridad",4.4,20]
+],
+"Chorrillos":[
+["Ing. Eduardo Castillo","Ciberseguridad",4.5,23],
+["Ing. Silvia Ramos","Analista de Seguridad",4.3,18],
+["Ing. Miguel Rojas","Ciberseguridad",4.7,29]
+],
+"Ate":[
+["Ing. Alberto Medina","Analista de Seguridad",4.4,21],
+["Ing. Claudia Silva","Ciberseguridad",4.6,26],
+["Ing. Franco Ortiz","Analista de Seguridad",4.2,16]
+],
+"Callao":[
+["Ing. David Cabrera","Ciberseguridad",4.5,24],
+["Ing. Milagros Reyes","Analista de Seguridad",4.3,19],
+["Ing. Jaime Vargas","Ciberseguridad",4.7,30]
+]
+};
+
+const district=document.getElementById("distrito");
+const person=document.getElementById("ingeniero");
+const profiles=document.getElementById("profiles");
+
+function makeScale(id,name){
+const root=document.getElementById(id);
+for(let n=1;n<=10;n++){
+const label=document.createElement("label");
+const input=document.createElement("input");
+const span=document.createElement("span");
+input.type="radio";
+input.name=name;
+input.value=n;
+input.required=true;
+span.textContent=n;
+label.append(input,span);
+root.appendChild(label);
+}
+}
+
+makeScale("experienceScale","experiencia");
+makeScale("personScale","calificacion");
+
+district.addEventListener("change",function(){
+person.innerHTML='<option value="">Selecciona una persona</option>';
+profiles.innerHTML="";
+
+(staff[district.value]||[]).forEach(function(item){
+const option=document.createElement("option");
+option.value=item[0]+" — "+item[1];
+option.textContent=option.value;
+person.appendChild(option);
+
+const card=document.createElement("div");
+card.className="profile";
+
+const title=document.createElement("strong");
+title.textContent=item[0];
+
+const role=document.createElement("div");
+role.textContent=item[1];
+
+const stars=document.createElement("div");
+stars.className="stars";
+stars.textContent="★".repeat(Math.round(item[2]))+"☆".repeat(5-Math.round(item[2]))+" "+item[2];
+
+const votes=document.createElement("small");
+votes.textContent=item[3]+" votos";
+
+card.append(title,role,stars,votes);
+profiles.appendChild(card);
+});
+});
+
+document.getElementById("voteForm").addEventListener("submit",function(e){
+e.preventDefault();
+const form=e.currentTarget;
+if(!form.reportValidity())return;
+
+const data=Object.fromEntries(new FormData(form).entries());
+data.fecha=new Date().toLocaleString("es-PE");
+
+const key="votaciones_lima_prueba";
+const rows=JSON.parse(localStorage.getItem(key)||"[]");
+rows.push(data);
+localStorage.setItem(key,JSON.stringify(rows));
+
+document.getElementById("success").style.display="block";
+form.reset();
+person.innerHTML='<option value="">Primero selecciona tu distrito</option>';
+profiles.innerHTML="";
+});
+
+function loginAdmin(){
+const key=document.getElementById("adminKey").value;
+const message=document.getElementById("adminMessage");
+const panel=document.getElementById("adminPanel");
+
+if(key!=="1357"){
+message.textContent="Clave incorrecta.";
+panel.style.display="none";
+return;
+}
+
+message.textContent="Acceso habilitado.";
+panel.style.display="block";
+
+const rows=JSON.parse(localStorage.getItem("votaciones_lima_prueba")||"[]");
+const tbody=document.getElementById("records");
+tbody.innerHTML="";
+
+if(rows.length===0){
+const tr=document.createElement("tr");
+const td=document.createElement("td");
+td.colSpan=8;
+td.textContent="Todavía no hay evaluaciones guardadas.";
+tr.appendChild(td);
+tbody.appendChild(tr);
+return;
+}
+
+rows.forEach(function(r){
+const tr=document.createElement("tr");
+[r.fecha,r.nombre,r.correo,r.distrito,r.ingeniero,r.experiencia,r.calificacion,r.comentario||""].forEach(function(value){
+const td=document.createElement("td");
+td.textContent=value||"";
+tr.appendChild(td);
+});
+tbody.appendChild(tr);
+});
+}
+
+document.getElementById("loginButton").addEventListener("click",loginAdmin);
+document.getElementById("adminKey").addEventListener("keydown",function(e){
+if(e.key==="Enter")loginAdmin();
+});
+</script>
+</body>
+</html>
+
